@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ankieta przed konsultacją | SuperHerb</title>
+  <style>
+    :root{--purple:#75458c;--purple-dark:#5e3672;--lime:#afd10b;--beige:#f7f5eb;--ink:#2d2d2d;--muted:#5b5b5b;--line:#cdc6b2}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 Arial,Helvetica,sans-serif}
+    .wrap{width:min(920px,calc(100% - 32px));margin:28px auto 60px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:14px}
+    .top a{color:var(--purple);text-decoration:none;font-weight:700}
+    h1{color:var(--purple);font-size:clamp(26px,4vw,34px);line-height:1.25;margin:10px 0 20px}
+    h2{color:var(--purple);font-size:clamp(20px,3vw,24px);line-height:1.3;margin:0 0 8px}
+    a{color:var(--purple)}
+    .box{padding:24px 28px;background:var(--beige);border-left:7px solid var(--lime)}
+    .box p{margin:0 0 12px;text-align:justify}.box p:last-child{margin-bottom:0}
+    .lead{font-size:1.2em}
+    hr{margin:32px 0;border:0;border-top:4px solid var(--lime)}
+    .intro{margin:0 0 18px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+    .full{grid-column:1/-1}
+    label,.q{display:block;font-weight:600;margin:0 0 6px}
+    .opt{font-weight:400;color:var(--muted);font-size:.9em}
+    input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;color:var(--ink)}
+    textarea{min-height:90px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:3px solid #75458c33;border-color:var(--purple)}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0 0 20px}
+    .radios{display:flex;flex-wrap:wrap;gap:6px 20px}
+    .ch{display:flex;align-items:flex-start;gap:8px;font-weight:400;margin:0}
+    .ch input{margin-top:7px;accent-color:var(--purple);flex-shrink:0}
+    .consent{margin:0 0 22px;text-align:justify}
+    button{border:0;border-radius:6px;padding:13px 28px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:1.05em;cursor:pointer}
+    button:hover{background:var(--purple-dark)}button:disabled{opacity:.6;cursor:wait}
+    .small{font-size:.9em;color:var(--muted);margin:12px 0 0}
+    .msg{display:none;margin-top:20px}
+    .msg.err{border-left-color:#b23a3a}
+    .hidden{display:none}
+    @media(max-width:640px){.wrap{width:calc(100% - 24px);margin-top:16px}.box{padding:18px 18px}.grid,.checks{grid-template-columns:1fr}.full{grid-column:auto}.box p,.consent,p{text-align:left!important}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a href="https://superherb.pl">← SuperHerb.pl</a></div>
+  <h1>Ankieta przed konsultacją</h1>
+
+  <div id="thanks" class="box msg" role="status">
+    <p class="lead"><strong>Dziękujemy! Ankieta została wysłana.</strong></p>
+    <p>Skontaktujemy się z Tobą w sprawie terminu konsultacji. Jeśli chcesz dołączyć zdjęcie sylwetki, wyślij je na <a href="mailto:sklep@superherb.pl">sklep@superherb.pl</a>.</p>
+    <p><a href="https://superherb.pl">Wróć do sklepu SuperHerb</a></p>
+  </div>
+
+  <div id="formArea">
+  <div class="box">
+    <p class="lead"><strong>Konsultacja dietetyczna i suplementacyjna – SuperHerb</strong></p>
+    <p>Wypełnienie ankiety pomoże lepiej przygotować się do rozmowy i poznać Twoje potrzeby. Odpowiadaj tak szczegółowo, jak chcesz. Jeśli czegoś nie wiesz lub nie chcesz podawać, możesz pominąć odpowiedź, o ile nie jest oznaczona gwiazdką (*).</p>
+    <p style="font-size:.95em;color:var(--muted)">Konsultację prowadzi Anna Ostrowska – technik farmaceutyczny, dietetyk i naturopata, współwłaścicielka sklepu zielarskiego oraz sklepu internetowego SuperHerb.</p>
+  </div>
+  <p style="text-align:justify"><strong>Ważne:</strong> formularz służy zebraniu informacji przed konsultacją. Nie zastępuje konsultacji lekarskiej ani diagnozy.</p>
+
+  <form id="survey" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="access_key" value="d1dc36ae-e941-472e-a208-2ff0fbfe6ec1">
+    <input type="hidden" name="subject" value="Nowa ankieta przed konsultacją – SuperHerb">
+    <input type="hidden" name="from_name" value="Ankieta SuperHerb">
+    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+
+    <hr>
+    <h2>1. Dane kontaktowe</h2>
+    <p class="intro">Podaj dane, dzięki którym będziemy mogli skontaktować się w sprawie konsultacji.</p>
+    <div class="grid">
+      <div><label for="f-name">Imię i nazwisko *</label><input id="f-name" name="Imię i nazwisko" type="text" autocomplete="name" required></div>
+      <div><label for="f-email">Adres e-mail *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-phone">Telefon <span class="opt">(opcjonalnie)</span></label><input id="f-phone" name="Telefon" type="tel" autocomplete="tel"></div>
+      <div><label for="f-age">Wiek <span class="opt">(możesz pominąć)</span></label><input id="f-age" name="Wiek" type="number" min="16" max="120" inputmode="numeric"></div>
+      <div><label for="f-weight">Masa ciała (kg) <span class="opt">(opcjonalnie)</span></label><input id="f-weight" name="Masa ciała (kg)" type="number" min="0" max="500" step="0.1" inputmode="decimal"></div>
+      <div><label for="f-height">Wzrost (cm) <span class="opt">(opcjonalnie)</span></label><input id="f-height" name="Wzrost (cm)" type="number" min="0" max="250" inputmode="numeric"></div>
+    </div>
+
+    <hr>
+    <h2>2. Cel konsultacji</h2>
+    <p class="q">Z czym chcesz pracować? <span class="opt">Zaznacz wszystkie odpowiedzi, które pasują.</span></p>
+    <div class="checks">
+      <label class="ch"><input type="checkbox" name="Cel: redukcja masy ciała" value="Tak"> Redukcja masy ciała</label>
+      <label class="ch"><input type="checkbox" name="Cel: przyrost masy ciała" value="Tak"> Przyrost masy ciała</label>
+      <label class="ch"><input type="checkbox" name="Cel: trawienie i komfort jelit" value="Tak"> Trawienie i komfort jelit</label>
+      <label class="ch"><input type="checkbox" name="Cel: więcej energii" value="Tak"> Więcej energii</label>
+      <label class="ch"><input type="checkbox" name="Cel: uporządkowanie odżywiania" value="Tak"> Uporządkowanie sposobu odżywiania</label>
+      <label class="ch"><input type="checkbox" name="Cel: dobór suplementacji" value="Tak"> Dobór lub uporządkowanie suplementacji</label>
+      <label class="ch"><input type="checkbox" name="Cel: inny" value="Tak"> Inny cel</label>
+    </div>
+    <div class="grid">
+      <div><label for="f-goal">Opisz krótko swój główny cel</label><textarea id="f-goal" name="Główny cel"></textarea></div>
+      <div><label for="f-duration">Od kiedy zauważasz problem lub potrzebę zmiany?</label><textarea id="f-duration" name="Od kiedy problem"></textarea></div>
+      <div><label for="f-previous">Co próbowałaś/próbowałeś wcześniej?</label><textarea id="f-previous" name="Co próbowano wcześniej"></textarea></div>
+      <div><label for="f-motivation">Gotowość do zmian: 1–10</label><input id="f-motivation" name="Gotowość do zmian (1-10)" type="number" min="1" max="10" inputmode="numeric"></div>
+    </div>
+
+    <hr>
+    <h2>3. Zdrowie i stosowane preparaty</h2>
+    <p class="intro">Podaj tylko informacje, które mogą mieć znaczenie dla konsultacji.</p>
+    <div class="grid">
+      <div class="full"><label for="f-conditions">Rozpoznane choroby lub ważne problemy zdrowotne</label><textarea id="f-conditions" name="Choroby i problemy zdrowotne"></textarea></div>
+      <div class="full"><label for="f-meds">Przyjmowane leki</label><textarea id="f-meds" name="Przyjmowane leki" placeholder="Jeśli możesz, podaj nazwę i dawkę"></textarea></div>
+      <div class="full"><label for="f-supp">Suplementy, zioła i inne preparaty</label><textarea id="f-supp" name="Suplementy i zioła" placeholder="Jeśli możesz, podaj nazwę i dawkę"></textarea></div>
+      <div><span class="q">Czy w ciągu ostatnich 12 miesięcy przyjmowałaś/przyjmowałeś antybiotyk?</span>
+        <div class="radios">
+          <label class="ch"><input type="radio" name="Antybiotyk w ostatnich 12 mies." value="Tak"> Tak</label>
+          <label class="ch"><input type="radio" name="Antybiotyk w ostatnich 12 mies." value="Nie"> Nie</label>
+          <label class="ch"><input type="radio" name="Antybiotyk w ostatnich 12 mies." value="Nie pamiętam"> Nie pamiętam</label>
+        </div></div>
+      <div><label for="f-pressure">Ciśnienie krwi, jeśli znasz</label><input id="f-pressure" name="Ciśnienie krwi" type="text" placeholder="np. 120/80"></div>
+      <div><label for="f-operations">Przebyte operacje lub hospitalizacje</label><textarea id="f-operations" name="Operacje i hospitalizacje"></textarea></div>
+      <div><label for="f-family">Ważne choroby występujące w najbliższej rodzinie</label><textarea id="f-family" name="Choroby w rodzinie"></textarea></div>
+    </div>
+
+    <hr>
+    <h2>4. Trawienie i tolerancja pokarmów</h2>
+    <p class="q">Zaznacz dolegliwości, które u Ciebie występują</p>
+    <div class="checks">
+      <label class="ch"><input type="checkbox" name="Objaw: wzdęcia" value="Tak"> Wzdęcia</label>
+      <label class="ch"><input type="checkbox" name="Objaw: gazy" value="Tak"> Gazy</label>
+      <label class="ch"><input type="checkbox" name="Objaw: odbijanie" value="Tak"> Odbijanie</label>
+      <label class="ch"><input type="checkbox" name="Objaw: zgaga lub refluks" value="Tak"> Zgaga lub refluks</label>
+      <label class="ch"><input type="checkbox" name="Objaw: bóle brzucha" value="Tak"> Bóle brzucha</label>
+      <label class="ch"><input type="checkbox" name="Objaw: zaparcia" value="Tak"> Zaparcia</label>
+      <label class="ch"><input type="checkbox" name="Objaw: biegunki" value="Tak"> Biegunki</label>
+      <label class="ch"><input type="checkbox" name="Objaw: naprzemienne zaparcia i biegunki" value="Tak"> Naprzemienne zaparcia i biegunki</label>
+      <label class="ch"><input type="checkbox" name="Usunięty pęcherzyk żółciowy" value="Tak"> Usunięty pęcherzyk żółciowy</label>
+      <label class="ch"><input type="checkbox" name="Podejrzenie nietolerancji pokarmowej" value="Tak"> Podejrzenie nietolerancji pokarmowej</label>
+    </div>
+    <div class="grid">
+      <div><label for="f-bowel">Jak często się wypróżniasz?</label><input id="f-bowel" name="Częstotliwość wypróżnień" type="text" placeholder="np. 1 raz dziennie"></div>
+      <div><label for="f-stool">Jak opisałabyś/opisałbyś konsystencję stolca?</label><select id="f-stool" name="Konsystencja stolca"><option value="">Wybierz (opcjonalnie)</option><option>Wodnista</option><option>Luźna</option><option>Uformowana</option><option>Twarda</option><option>Bardzo twarda</option><option>Różna</option></select></div>
+      <div class="full"><label for="f-triggers">Po jakich produktach lub posiłkach czujesz się gorzej?</label><textarea id="f-triggers" name="Produkty pogarszające samopoczucie"></textarea></div>
+      <div class="full"><label for="f-digest">Inne ważne informacje o trawieniu</label><textarea id="f-digest" name="Inne informacje o trawieniu"></textarea></div>
+    </div>
+
+    <hr>
+    <h2>5. Odżywianie i codzienne nawyki</h2>
+    <p class="intro">Nie musi to być idealny jadłospis — chodzi o zwykły, typowy dzień.</p>
+    <div class="grid">
+      <div class="full"><label for="f-foodday">Opisz przykładowy dzień jedzenia: posiłki, przekąski i napoje</label><textarea id="f-foodday" name="Przykładowy dzień jedzenia" style="min-height:120px"></textarea></div>
+      <div><label for="f-meals">Ile posiłków jesz zwykle w ciągu dnia?</label><input id="f-meals" name="Liczba posiłków dziennie" type="number" min="0" max="20" inputmode="numeric"></div>
+      <div><label for="f-water">Ile płynów wypijasz dziennie? (w przybliżeniu)</label><input id="f-water" name="Płyny dziennie" type="text" placeholder="np. około 1,5 litra"></div>
+      <div class="full"><label for="f-likes">Ulubione produkty, potrawy lub przyprawy</label><textarea id="f-likes" name="Ulubione produkty"></textarea></div>
+      <div class="full"><label for="f-dislikes">Produkty nielubiane, wykluczone lub alergie/nietolerancje</label><textarea id="f-dislikes" name="Produkty nielubiane, alergie, nietolerancje"></textarea></div>
+      <div><span class="q">Czy zdarza Ci się podjadać między posiłkami?</span>
+        <div class="radios">
+          <label class="ch"><input type="radio" name="Podjadanie" value="Tak"> Tak</label>
+          <label class="ch"><input type="radio" name="Podjadanie" value="Nie"> Nie</label>
+          <label class="ch"><input type="radio" name="Podjadanie" value="Czasami"> Czasami</label>
+        </div></div>
+      <div><label for="f-caffeine">Kawa, herbata, yerba mate lub napoje energetyczne</label><textarea id="f-caffeine" name="Kawa, herbata, napoje energetyczne" placeholder="Rodzaj i ilość w ciągu dnia"></textarea></div>
+      <div><label for="f-alcohol">Alkohol — jak często?</label><input id="f-alcohol" name="Alkohol" type="text"></div>
+      <div><label for="f-smoking">Palenie tytoniu lub używanie nikotyny</label><input id="f-smoking" name="Palenie, nikotyna" type="text" placeholder="Jeśli dotyczy"></div>
+    </div>
+
+    <hr>
+    <h2>6. Sen, samopoczucie i aktywność</h2>
+    <p class="intro">Odpowiedzi są opcjonalne, ale mogą pomóc spojrzeć na codzienne nawyki całościowo.</p>
+    <div class="grid">
+      <div><label for="f-sleep">Ile godzin zwykle śpisz?</label><input id="f-sleep" name="Godziny snu" type="number" min="0" max="24" step="0.5" inputmode="decimal"></div>
+      <div><label for="f-wakeups">Czy wybudzasz się w nocy?</label><input id="f-wakeups" name="Wybudzanie w nocy" type="text"></div>
+      <div><label for="f-sleepq">Jakość snu: 1–10</label><input id="f-sleepq" name="Jakość snu (1-10)" type="number" min="1" max="10" inputmode="numeric"></div>
+      <div><label for="f-energy">Poziom energii w dzień: 1–10</label><input id="f-energy" name="Energia w dzień (1-10)" type="number" min="1" max="10" inputmode="numeric"></div>
+      <div><label for="f-stress">Odczuwany stres: 1–10</label><input id="f-stress" name="Stres (1-10)" type="number" min="1" max="10" inputmode="numeric"></div>
+      <div><label for="f-work">Rodzaj pracy</label><select id="f-work" name="Rodzaj pracy"><option value="">Wybierz</option><option>Siedząca</option><option>Stojąca</option><option>Mieszana</option><option>Inna</option></select></div>
+      <div class="full"><label for="f-activity">Aktywność fizyczna w typowym tygodniu</label><textarea id="f-activity" name="Aktywność fizyczna"></textarea></div>
+      <div><label for="f-steps">Liczba kroków dziennie, jeśli ją znasz</label><input id="f-steps" name="Kroki dziennie" type="number" min="0" max="100000" inputmode="numeric"></div>
+      <div><label for="f-movement">Jaka forma ruchu sprawia Ci przyjemność?</label><input id="f-movement" name="Ulubiona forma ruchu" type="text"></div>
+    </div>
+
+    <hr>
+    <h2>7. Pytania dotyczące cyklu i zdrowia kobiet</h2>
+    <p class="intro">Ta część jest opcjonalna. Odpowiedz tylko na pytania, które są dla Ciebie istotne.</p>
+    <div class="grid">
+      <div><span class="q">Czy cykl miesiączkowy jest regularny?</span>
+        <div class="radios">
+          <label class="ch"><input type="radio" name="Cykl regularny" value="Tak"> Tak</label>
+          <label class="ch"><input type="radio" name="Cykl regularny" value="Nie"> Nie</label>
+          <label class="ch"><input type="radio" name="Cykl regularny" value="Nie dotyczy"> Nie dotyczy</label>
+        </div></div>
+      <div><label for="f-cycle">PMS, obfite miesiączki lub inne ważne obserwacje</label><textarea id="f-cycle" name="Cykl - obserwacje"></textarea></div>
+      <div><label for="f-womendiag">Rozpoznania, np. PCOS, endometrioza lub choroby tarczycy</label><textarea id="f-womendiag" name="Rozpoznania (PCOS, endometrioza, tarczyca)"></textarea></div>
+      <div><span class="q">Czy chcesz poruszyć temat włosów, paznokci lub nietrzymania moczu?</span>
+        <div style="display:grid;gap:6px">
+          <label class="ch"><input type="checkbox" name="Temat: włosy lub paznokcie" value="Tak"> Włosy lub paznokcie</label>
+          <label class="ch"><input type="checkbox" name="Temat: nietrzymanie moczu" value="Tak"> Nietrzymanie moczu</label>
+          <label class="ch"><input type="checkbox" name="Temat: nie dotyczy / pominięte" value="Tak"> Nie dotyczy / wolę pominąć</label>
+        </div></div>
+    </div>
+
+    <hr>
+    <h2>8. Organizacja i preferencje</h2>
+    <p class="intro">Pomoże to dopasować zalecenia do Twojej codzienności.</p>
+    <div class="grid">
+      <div><label for="f-cooktime">Ile czasu zwykle możesz przeznaczyć na przygotowanie posiłku?</label><select id="f-cooktime" name="Czas na przygotowanie posiłku"><option value="">Wybierz</option><option>Do 10 minut</option><option>Około 20 minut</option><option>Około 40 minut</option><option>Ponad 60 minut</option></select></div>
+      <div><span class="q">Czy lubisz gotować?</span>
+        <div class="radios">
+          <label class="ch"><input type="radio" name="Lubi gotować" value="Tak"> Tak</label>
+          <label class="ch"><input type="radio" name="Lubi gotować" value="Nie"> Nie</label>
+          <label class="ch"><input type="radio" name="Lubi gotować" value="To zależy"> To zależy</label>
+        </div></div>
+      <div><label for="f-kitchen">Sprzęty kuchenne, z których korzystasz</label><input id="f-kitchen" name="Sprzęty kuchenne" type="text" placeholder="np. blender, air fryer, parowar"></div>
+      <div><label for="f-mealstyle">Co ułatwia Ci planowanie posiłków?</label><select id="f-mealstyle" name="Planowanie posiłków"><option value="">Wybierz</option><option>Proste, szybkie dania</option><option>Gotowanie na dwa dni</option><option>Przygotowywanie posiłków z wyprzedzeniem</option><option>Elastyczne rozwiązania</option><option>Nie wiem jeszcze</option></select></div>
+      <div><span class="q">Czy możesz podgrzać posiłek w pracy lub szkole?</span>
+        <div class="radios">
+          <label class="ch"><input type="radio" name="Podgrzanie posiłku w pracy" value="Tak"> Tak</label>
+          <label class="ch"><input type="radio" name="Podgrzanie posiłku w pracy" value="Nie"> Nie</label>
+          <label class="ch"><input type="radio" name="Podgrzanie posiłku w pracy" value="Czasami"> Czasami</label>
+        </div></div>
+      <div><label for="f-contactpref">Preferowany sposób kontaktu</label><select id="f-contactpref" name="Preferowany kontakt"><option value="">Wybierz</option><option>Telefon</option><option>SMS</option><option>E-mail</option><option>WhatsApp</option></select></div>
+    </div>
+
+    <hr>
+    <h2>9. Zdjęcie sylwetki — opcjonalnie</h2>
+    <div class="box"><p>Jeśli chcesz i uznasz to za pomocne, możesz po wysłaniu ankiety przesłać zdjęcie sylwetki e-mailem na adres <a href="mailto:sklep@superherb.pl">sklep@superherb.pl</a>. W tytule wiadomości wpisz „Ankieta – imię i nazwisko”. Zdjęcie nie jest wymagane.</p></div>
+
+    <hr>
+    <h2>10. Potwierdzenie i prywatność</h2>
+    <div class="box" style="margin:0 0 18px"><p>[DO UZUPEŁNIENIA PRZED PUBLIKACJĄ: informacja o administratorze danych, celu i podstawie przetwarzania, okresie przechowywania, odbiorcach danych (w tym operatorze formularza), prawach osoby wypełniającej oraz kontakcie w sprawach prywatności — albo krótka nota z linkiem do polityki prywatności.]</p></div>
+    <label class="ch consent"><input type="checkbox" name="Zgoda na przetwarzanie danych o zdrowiu" value="Tak" required> <span>Wyrażam wyraźną zgodę na przetwarzanie podanych w ankiecie danych, w tym danych dotyczących zdrowia, w celu przygotowania i przeprowadzenia konsultacji. Zapoznałam się / zapoznałem się z informacją o przetwarzaniu danych. *</span></label>
+
+    <button type="submit" id="sendBtn">Wyślij ankietę</button>
+    <p class="small">Pola oznaczone gwiazdką (*) są wymagane.</p>
+    <div id="error" class="box msg err" role="alert"><p><strong>Nie udało się wysłać ankiety.</strong> Spróbuj ponownie za chwilę albo napisz do nas na <a href="mailto:sklep@superherb.pl">sklep@superherb.pl</a>.</p></div>
+  </form>
+  </div>
+</main>
+<script>
+  (function(){
+    var form=document.getElementById('survey'),btn=document.getElementById('sendBtn'),err=document.getElementById('error');
+    if(!window.fetch||!window.FormData)return; // stare przeglądarki: zwykła wysyłka formularza
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      err.style.display='none';btn.disabled=true;btn.textContent='Wysyłanie…';
+      fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&d.success){
+            document.getElementById('formArea').style.display='none';
+            document.getElementById('thanks').style.display='block';
+            window.scrollTo(0,0);
+          }else{throw new Error();}
+        })
+        .catch(function(){err.style.display='block';btn.disabled=false;btn.textContent='Wyślij ankietę';});
+    });
+  })();
+</script>
+</body>
+</html>
